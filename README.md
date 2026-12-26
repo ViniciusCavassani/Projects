@@ -1,49 +1,61 @@
-# Monitor de gás com ESP32 e sensor MQ-2
+# Monitor de gás com ESP32 e MQ-2
 
-Projeto educacional que lê o sinal analógico de um módulo MQ-2, mostra uma classificação simples no LCD 16x2 e aciona um buzzer quando a leitura ultrapassa o limite definido no código.
+[English](README.en.md) · [Sketch SensorDeGas.ino](SensorDeGas.ino)
 
-> Este protótipo não é um detector certificado e não deve ser usado para segurança contra incêndio, vazamento ou exposição a gases. Os limites abaixo são valores brutos do ADC usados no programa, não concentração em ppm.
+Este projeto de eletrônica mostra como uma leitura analógica é transformada em uma mensagem no LCD e em uma saída digital para o buzzer. O Monitor Serial exibe o número usado na decisão.
 
-## Componentes e ligações
+> **Protótipo educacional.** As palavras do visor são rótulos definidos no programa. O valor bruto do ADC não mede concentração em ppm e a mensagem “MUITO BOM” não comprova que o ar está seguro. Não use o protótipo como detector de vazamento, incêndio ou exposição.
 
-| Componente | ESP32 |
-|---|---|
-| Saída analógica do módulo MQ-2 | GPIO 34 |
-| Buzzer | GPIO 5 |
-| LCD 16x2 I2C — SDA | GPIO 21 |
-| LCD 16x2 I2C — SCL | GPIO 22 |
+## Da leitura ao alerta
 
-Confira a pinagem e a tensão de saída do seu módulo antes de conectá-lo ao ESP32. O GPIO do ESP32 não deve receber tensão acima do limite permitido pela placa.
+```mermaid
+flowchart TD
+    A["MQ-2 · saída analógica"] --> B["GPIO 34 · leitura ADC"]
+    B --> C["Monitor Serial"]
+    B --> D["Comparação por faixas"]
+    D --> E["LCD 16×2"]
+    D --> F["Buzzer · GPIO 5"]
+```
 
-## Funcionamento do código
+| Leitura bruta | Texto do LCD | Buzzer |
+| --- | --- | --- |
+| Até 1500 | MUITO BOM | Desligado |
+| 1501 a 2200 | BOM | Desligado |
+| 2201 a 2700 | RUIM | Desligado |
+| A partir de 2701 | PERIGO! | Ligado |
 
-Com a placa `ESP32 Dev Module` selecionada na Arduino IDE, o sketch usa os pinos I²C padrão da placa. `0x27` é o endereço do LCD no barramento I²C.
+### O que muda no limite?
 
-O ESP32 lê o GPIO 34 e compara o valor com faixas fixas. O LCD é atualizado a cada segundo e o valor bruto também aparece no Monitor Serial a 9600 baud.
+A comparação usa “maior que”. Assim, em 2700 o buzzer continua desligado. O primeiro inteiro que o aciona é 2701.
 
-| Leitura analógica | LCD | Buzzer |
-|---|---|---|
-| Acima de 2700 | PERIGO! | Ligado |
-| Acima de 2200 até 2700 | RUIM | Desligado |
-| Acima de 1500 até 2200 | BOM | Desligado |
-| 1500 ou menos | MUITO BOM | Desligado |
+| Exemplos simulados | Resultado pela lógica do sketch |
+| --- | --- |
+| 1500 → 1501 | MUITO BOM → BOM |
+| 2200 → 2201 | BOM → RUIM |
+| 2700 → 2701 | RUIM → PERIGO! e acionamento do buzzer |
+| 2701 → 2700 | O buzzer volta a desligar na leitura seguinte |
 
-Essas faixas são configurações do exemplo e podem variar conforme o sensor, o módulo, a alimentação e as condições do ambiente. O código não converte a leitura para ppm nem faz calibração do sensor.
+Esses exemplos são uma análise do programa, sem exposição a gases. Não há histerese. Leituras próximas de 2700 podem alternar o estado do buzzer a cada ciclo.
 
-## Bibliotecas
+## Montagem e execução
 
-Instale a biblioteca `LiquidCrystal_I2C` e selecione `ESP32 Dev Module` na Arduino IDE.
+| Sinal | GPIO |
+| --- | ---: |
+| Saída analógica do módulo MQ-2 | 34 |
+| Buzzer | 5 |
+| LCD I²C · SDA padrão do ESP32 Dev Module | 21 |
+| LCD I²C · SCL padrão do ESP32 Dev Module | 22 |
 
-## Executar
+Verifique a tensão máxima da saída analógica do módulo e sua compatibilidade com a entrada do ESP32 antes da conexão. A tabela descreve apenas os sinais.
 
-1. Abra [`SensorDeGas.ino`](SensorDeGas.ino) na Arduino IDE.
-2. Confira as ligações e o endereço I2C do LCD.
-3. Selecione `ESP32 Dev Module` e a porta correta.
-4. Envie o programa e abra o Monitor Serial em 9600 baud.
+1. Abra [SensorDeGas.ino](SensorDeGas.ino) na Arduino IDE. Se solicitado, crie a pasta local com o mesmo nome.
+2. Selecione `ESP32 Dev Module` e instale a biblioteca `LiquidCrystal_I2C`. O endereço do visor usado no sketch é `0x27`.
+3. Confira placa, porta e circuito antes de gravar. Abra o Monitor Serial em **9600 baud**.
+4. Compare o número após `Leitura MQ-2` com a faixa do LCD. O programa aguarda um segundo entre ciclos e limpa o visor a cada atualização.
 
-## Possíveis melhorias
+## Próximas experiências
 
-- Calibrar o sensor e registrar as condições do teste.
-- Ajustar os limites com base em medições documentadas.
-- Evitar limpar o LCD a cada ciclo para reduzir cintilação.
-- Adicionar registro das leituras ao longo do tempo.
+- [ ] Registrar uma sequência de leituras com horário e condições do ambiente.
+- [ ] Simular valores próximos aos limites e avaliar uma faixa de histerese.
+- [ ] Avaliar a atualização do LCD apenas quando o texto mudar.
+- [ ] Usar dados fictícios para comparar em Python o valor bruto e o rótulo calculado.
