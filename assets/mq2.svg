@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 265" width="1080" height="265" role="img" aria-labelledby="title desc">
+<title id="title">MQ-2 • GPIO 34 → GPIO 5</title><desc id="desc">Three example readings around the 2700 threshold. Raw ADC values only.</desc>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#233e54"/></pattern></defs>
+<rect x="0" y="0" width="1080" height="265" rx="20" fill="#0d1b2c" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1080" height="265" rx="20" fill="url(#grid)" stroke="none" stroke-width="2"/>
+<rect x="43" y="30" width="300" height="204" rx="15" fill="#102539" stroke="#334c63" stroke-width="2"/>
+<text x="65" y="70" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" letter-spacing="0" fill="#afc7dc" text-anchor="start">ADC</text>
+<text x="319" y="73" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="34" font-weight="600" letter-spacing="0" fill="#82bfff" text-anchor="end">2700</text>
+<rect x="63" y="91" width="260" height="63" rx="6" fill="#0b1928" stroke="none" stroke-width="2"/>
+<text x="193" y="133" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="32" font-weight="600" letter-spacing="0" fill="#82bfff" text-anchor="middle">RUIM</text>
+<text x="64" y="204" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="21" font-weight="600" letter-spacing="0" fill="#afc7dc" text-anchor="start">GPIO 5</text>
+<circle cx="251" cy="196" r="8" fill="#0d1b2c" stroke="#82bfff" stroke-width="3"/>
+<text x="306" y="204" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="24" font-weight="600" letter-spacing="0" fill="#82bfff" text-anchor="middle">0</text>
+<rect x="389" y="30" width="300" height="204" rx="15" fill="#102539" stroke="#334c63" stroke-width="2"/>
+<text x="411" y="70" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" letter-spacing="0" fill="#afc7dc" text-anchor="start">ADC</text>
+<text x="665" y="73" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="34" font-weight="600" letter-spacing="0" fill="#ffc56f" text-anchor="end">2701</text>
+<rect x="409" y="91" width="260" height="63" rx="6" fill="#0b1928" stroke="none" stroke-width="2"/>
+<text x="539" y="133" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="32" font-weight="600" letter-spacing="0" fill="#ffc56f" text-anchor="middle">PERIGO!</text>
+<text x="410" y="204" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="21" font-weight="600" letter-spacing="0" fill="#afc7dc" text-anchor="start">GPIO 5</text>
+<circle cx="597" cy="196" r="8" fill="#ffc56f" stroke="#ffc56f" stroke-width="3"/>
+<text x="652" y="204" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="24" font-weight="600" letter-spacing="0" fill="#ffc56f" text-anchor="middle">1</text>
+<rect x="735" y="30" width="300" height="204" rx="15" fill="#102539" stroke="#334c63" stroke-width="2"/>
+<text x="757" y="70" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" letter-spacing="0" fill="#afc7dc" text-anchor="start">ADC</text>
+<text x="1011" y="73" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="34" font-weight="600" letter-spacing="0" fill="#82bfff" text-anchor="end">2700</text>
+<rect x="755" y="91" width="260" height="63" rx="6" fill="#0b1928" stroke="none" stroke-width="2"/>
+<text x="885" y="133" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="32" font-weight="600" letter-spacing="0" fill="#82bfff" text-anchor="middle">RUIM</text>
+<text x="756" y="204" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="21" font-weight="600" letter-spacing="0" fill="#afc7dc" text-anchor="start">GPIO 5</text>
+<circle cx="943" cy="196" r="8" fill="#0d1b2c" stroke="#82bfff" stroke-width="3"/>
+<text x="998" y="204" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="24" font-weight="600" letter-spacing="0" fill="#82bfff" text-anchor="middle">0</text>
+<path d="M351 130 H378 m-9 -8 l9 8 -9 8" stroke="#afc7dc" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M697 130 H724 m-9 -8 l9 8 -9 8" stroke="#afc7dc" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

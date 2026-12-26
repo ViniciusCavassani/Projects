@@ -1,12 +1,36 @@
-# Monitor de gás com ESP32 e MQ-2
+<h1 align="center">Monitor analógico com ESP32 e MQ-2</h1>
 
-[English](README.en.md) · [Sketch SensorDeGas.ino](SensorDeGas.ino)
+<p align="center">Uma leitura bruta do sensor determina a mensagem do LCD e o estado do buzzer.</p>
 
-Este projeto de eletrônica mostra como uma leitura analógica é transformada em uma mensagem no LCD e em uma saída digital para o buzzer. O Monitor Serial exibe o número usado na decisão.
+<p align="center"><a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="SensorDeGas.ino">Abrir sketch</a> &nbsp;·&nbsp; <a href="#faixas-do-programa">Faixas</a> &nbsp;·&nbsp; <a href="#montagem-e-execução">Montagem</a></p>
+
+<p align="center"><code>ESP32</code> &nbsp; <code>ADC</code> &nbsp; <code>LCD 16×2</code> &nbsp; <code>I²C</code></p>
 
 > **Protótipo educacional.** As palavras do visor são rótulos definidos no programa. O valor bruto do ADC não mede concentração em ppm e a mensagem “MUITO BOM” não comprova que o ar está seguro. Não use o protótipo como detector de vazamento, incêndio ou exposição.
 
-## Da leitura ao alerta
+## Por que um ponto muda o aviso?
+
+O programa usa `valorGas > 2700`. Em 2700 o buzzer continua desligado. Em 2701 liga. Se a próxima leitura voltar a 2700, desliga outra vez. Essa alternância acontece porque o programa usa o mesmo limite nos dois sentidos.
+
+![Exemplo simulado com leituras de 2700, 2701 e 2700. O GPIO 5 assume 0, 1 e 0.](assets/mq2.svg)
+
+## Faixas do programa
+
+| Leitura bruta | Texto do LCD | Buzzer |
+| --- | --- | --- |
+| Até 1500 | MUITO BOM | Desligado |
+| 1501 a 2200 | BOM | Desligado |
+| 2201 a 2700 | RUIM | Desligado |
+| A partir de 2701 | PERIGO! | Ligado |
+
+## Verificação por simulação
+
+A simulação substituiu `analogRead` por uma sequência de 0 a 4095 e de volta de 4095 a 0. As **8.192 leituras simuladas** produziram o texto e a saída da tabela. O teste avalia a lógica de comparação. O sensor físico continua sem calibração documentada.
+
+O sketch compilou para ESP32 Dev Module com Arduino-ESP32 2.0.17. A biblioteca LiquidCrystal I2C 1.1.2 gerou um aviso de compatibilidade por declarar a arquitetura AVR. Falta verificar o visor na montagem.
+
+<details>
+<summary>Ver fluxo do sinal e exemplos nos demais limites</summary>
 
 ```mermaid
 flowchart TD
@@ -17,17 +41,6 @@ flowchart TD
     D --> F["Buzzer · GPIO 5"]
 ```
 
-| Leitura bruta | Texto do LCD | Buzzer |
-| --- | --- | --- |
-| Até 1500 | MUITO BOM | Desligado |
-| 1501 a 2200 | BOM | Desligado |
-| 2201 a 2700 | RUIM | Desligado |
-| A partir de 2701 | PERIGO! | Ligado |
-
-### O que muda no limite?
-
-A comparação usa “maior que”. Assim, em 2700 o buzzer continua desligado. O primeiro inteiro que o aciona é 2701.
-
 | Exemplos simulados | Resultado pela lógica do sketch |
 | --- | --- |
 | 1500 → 1501 | MUITO BOM → BOM |
@@ -35,7 +48,7 @@ A comparação usa “maior que”. Assim, em 2700 o buzzer continua desligado. 
 | 2700 → 2701 | RUIM → PERIGO! e acionamento do buzzer |
 | 2701 → 2700 | O buzzer volta a desligar na leitura seguinte |
 
-Esses exemplos são uma análise do programa, sem exposição a gases. Não há histerese. Leituras próximas de 2700 podem alternar o estado do buzzer a cada ciclo.
+</details>
 
 ## Montagem e execução
 
@@ -56,6 +69,10 @@ Verifique a tensão máxima da saída analógica do módulo e sua compatibilidad
 ## Próximas experiências
 
 - [ ] Registrar uma sequência de leituras com horário e condições do ambiente.
-- [ ] Simular valores próximos aos limites e avaliar uma faixa de histerese.
+- [ ] Comparar a lógica atual com limites diferentes para ligar e desligar o buzzer (histerese).
 - [ ] Avaliar a atualização do LCD apenas quando o texto mudar.
 - [ ] Usar dados fictícios para comparar em Python o valor bruto e o rótulo calculado.
+
+---
+
+<p align="center"><a href="https://github.com/ViniciusCavassani">Vinicius Cavassani</a> &nbsp;·&nbsp; <a href="https://github.com/ViniciusCavassani/estudos-python">Exercícios de Python</a> &nbsp;·&nbsp; <a href="https://github.com/ViniciusCavassani/Projects/issues/new">Abrir issue</a></p>
